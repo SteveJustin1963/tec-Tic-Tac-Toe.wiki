@@ -70,4 +70,31 @@ int main()
 260 END
 270
 ```
+PASCAL code for NIM
 
+```
+var
+  n,m,i,j,k:integer;
+  a:array of integer;
+begin
+  read(n,m);
+  setlength(a,n);
+  for i:=0 to n-1 do
+    a[i]:=0;
+  i:=0;
+  while i<m do
+    begin
+      j:=random(n);
+      if a[j]=0 then
+        begin
+          inc(a[j]);
+          inc(i);
+        end;
+    end;
+  k:=0;
+  for i:=0 to n-1 do
+    if a[i]=1 then
+      inc(k);
+  writeln(k);
+end.
+```
