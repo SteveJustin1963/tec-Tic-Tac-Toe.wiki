@@ -8,13 +8,13 @@ Hi Stephen. Yes it is but you need to do some arithmetic .
 
 You calculate the index into the array from the X and Y coordinates
 
-'''
+'
 RowLength = 3
 Index = Y * RowLength + X
 
 \ ( x y -- i ) calculate index
 :A 3 * + ; 
-'''
+'
 
 The command A multiplies the y value by 3 and then adds x
 John
