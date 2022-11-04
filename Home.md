@@ -17,16 +17,21 @@ Index = Y * RowLength + X
 ```
 
 The command A multiplies the y value by 3 and then adds x
+
 John
 John Hardy
+
 Once you have the index you can access the array as you normally would with a one dimensional array
 Thu 3:55 PM
+
 You sent
 thanks will try tonight. still agonising over tic tac toe.
 
 John
 John Hardy
+
 It's a good project.
-Write to John Hardy
+
+
 
 
