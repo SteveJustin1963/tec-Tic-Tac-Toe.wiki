@@ -23,7 +23,7 @@ This sets the value at position (1, 2) to 42 in the array.
 
 
 ## playing with some code
-
+```
 :C \[ 0 0 0 0 0 0 0 0 0 ] b! ; \\clear-board, 
 :  0 board@ 0= " " .
   0 board@ 1= "X" .
@@ -36,10 +36,12 @@ This sets the value at position (1, 2) to 42 in the array.
   2 board@ 8= "O" .
 ; \\ print-board 
 
-
+```
 
 
 \\\\\\\\\\\\\\\\\\\\\\
+
+```
 variable board 3 3 matrix
 variable current-player
 : init-board 0 board 9 cells erase ;
@@ -83,10 +85,10 @@ variable current-player
     check-winner if ." Game over. " current-player @ 1+ .s ." wins!" cr exit then
     board 9 cells 0 count 9 = if ." Game over. It's a tie!" cr exit then
   again ;
-
+```
 \\\\\\\\\\\
  
-
+```
 variable b 3 3 matrix  \\ already done in I
 : s ." >1 2 3" cr ." >4 5 6" cr ." >7 8 9" cr ;  \\mint  :S 1 2 3 ... \$ 4 5 6 ... \$ 7 8 9 ...\$ ;
 : i b 9 fill ;  	\\mint :I \[123456789] 'b! ;
@@ -94,7 +96,7 @@ variable b 3 3 matrix  \\ already done in I
 : c b random 9 mod @ 0= if c else b @ 0= if c then loop b swap ! s ;
 : w b 3 3 matrix-do dup 2 + 1 + = if true exit then i cell+ @ case 0 of false endof 1 of true endof 2 of true endof endcase loop false ;
 : g i p begin s w if ." Game over. " b @ 2 = if ." You win!" else ." Computer wins." then cr exit then b matrix-count 9 = if ." Game over. Tie." cr exit then c repeat ;
-
+```
 
 
 This version uses shorter variable names (b instead of board, s instead of send-board, i instead of init-board, p instead of player-move, c instead of computer-move, w instead of check-win, and g instead of game-loop). It also uses a more concise syntax for defining functions, and removes unnecessary spaces and line breaks.
@@ -105,35 +107,37 @@ Note that while this version is more compact, it may be more difficult to read a
 
  
 -------------------------
-explain this line...: s ." >1 2 3" cr ." >4 5 6" cr ." >7 8 9" cr ;
+`explain this line...: s ." >1 2 3" cr ." >4 5 6" cr ." >7 8 9" cr ;`
 
 This line defines a function in Forth called s. The function outputs the game board to the serial terminal in ASCII format.
 
 The function consists of several commands:
-
+```
 ." >1 2 3" cr outputs the string >1 2 3 to the serial terminal, followed by a carriage return character (cr). The ." command is used to output a string literal in Forth.
 ." >4 5 6" cr outputs the string >4 5 6 to the serial terminal, followed by a carriage return character (cr).
 ." >7 8 9" cr outputs the string >7 8 9 to the serial terminal, followed by a carriage return character (cr).
 So the overall effect is to output the game board in the following format:
-
+ 
 shell
 Copy code
 >1 2 3
 >4 5 6
 >7 8 9
 The cr command is used to move the cursor to a new line after each row of the game board is output, so that the next row will be output on a new line.
-
+```
 -------
 explain this line...: i b 9 fill ;
+
 This line of Forth code initializes a variable-length array called b with the value 0 in each element.
 
 Here's what each part of the line does:
-
+```
 i is a Forth word that returns the size of the data stack in cells. In this case, it returns the value 0, since the stack is empty.
 b is the name of the array that we want to initialize.
 9 is the length of the array. In this case, we are initializing an array with 9 elements.
 fill is a Forth primitive that takes a value and an array and initializes each element of the array with that value. In this case, we want to initialize each element of the array b with the value 0. So fill initializes the array b with 9 zeros.
 So the overall effect of this line is to create an array b with 9 elements, and initialize each element to 0.
+```
 ------
 
 
