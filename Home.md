@@ -138,7 +138,24 @@ b is the name of the array that we want to initialize.
 fill is a Forth primitive that takes a value and an array and initializes each element of the array with that value. In this case, we want to initialize each element of the array b with the value 0. So fill initializes the array b with 9 zeros.
 So the overall effect of this line is to create an array b with 9 elements, and initialize each element to 0.
 ```
-------
 
 
+## Iterate
+- dice
+- checkers
+- chess
+- bridge
+- go
+- two up
+- pokies 3 wheel
+- lotto
+- minesweeper
+- nim
+- 
+
+
+## Ref
+- https://en.wikipedia.org/wiki/Tic-tac-toe
+- https://rosettacode.org/wiki/Tic-tac-toe
+- https://www.quora.com/What-is-the-most-simple-least-lines-of-code-implementation-of-a-tic-tac-toe-game-you-could-write-in-the-C-programming-language
 
