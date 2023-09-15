@@ -1,3 +1,5 @@
+under construction
+
 ## How to create a 3x3 array in MINT:
 - Use the MINT array command to create an array.
 - Use arithmetic to calculate the index into the array from the X and Y coordinates.
