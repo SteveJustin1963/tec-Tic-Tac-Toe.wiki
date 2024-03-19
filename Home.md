@@ -517,7 +517,174 @@ Each state will have 9 consecutive Q-values, one for each possible action.
 The Q-values for each state will be stored sequentially in memory.
 Given the memory address ranges for the reward table and the Q-table, you can calculate the start and end addresses for the Q-table to ensure that it has sufficient space to store all the Q-values.
 
+## therefore 
+In a simpler pseudo-code representation:
 
+1. **Number of States**: In Tic Tac Toe, each square on the board can be in one of three states: empty, occupied by X, or occupied by O. There are 9 squares on the board, so we have \(3^9 = 19683\) possible board configurations.
+
+2. **Number of Actions**: There are 9 possible actions, corresponding to placing a mark in each of the 9 squares.
+
+3. **Memory Allocation**: We'll use a 4-byte floating-point number (like a real number) to represent each Q-value. So, we'll need \(4 \times 19683 \times 9 = 707,388\) bytes of memory for the Q-table.
+
+4. **Q-Table Structure**:
+   - Each state-action pair will have a Q-value associated with it.
+   - We'll organize the Q-values for each state consecutively in memory.
+   - Each state will have 9 consecutive Q-values, one for each possible action.
+
+5. **Memory Layout**:
+   - Each state will have 9 consecutive Q-values, one for each possible action.
+   - The Q-values for each state will be stored sequentially in memory.
+
+This simple representation gives a high-level understanding of how the Q-table is structured and how much memory is needed to store it.
+
+## Since each move in Tic Tac Toe reduces the number of available spaces, can we also reduce the size of the Q-table as the game progresses?
+Idea is to dynamically adjusting the Q-table based on the remaining possibilities in the game state.
+
+In Tic Tac Toe, as the game progresses, the number of free moves (empty squares) decreases, which means the number of possible states also decreases. Therefore, we can reduce the size of the Q-table by only storing Q-values for reachable states.
+
+Here's how we can modify the approach:
+
+1. **Dynamic Q-Table Size**: Instead of pre-allocating memory for all possible states, we'll dynamically allocate memory as the game progresses.
+
+2. **State Representation**: We represent the state of the board compactly, perhaps as a bitmask or a hash value, to reduce memory usage and simplify state comparison.
+
+3. **Sparse Q-Table**: We only allocate memory for states that are encountered during gameplay. Initially, we start with an empty Q-table and dynamically add entries as states are explored.
+
+4. **Q-Table Update**: When a new state is encountered, we allocate memory for its corresponding Q-values. During the learning process, we update these Q-values based on the rewards received and the transitions between states.
+
+5. **Memory Management**: We need a mechanism to efficiently manage memory allocation and deallocation for the Q-table entries as the game progresses.
+
+This approach optimizes memory usage by only storing information relevant to the game states encountered during gameplay. However, it requires more complex memory management and state representation compared to the previous approach. Additionally, efficient algorithms for state hashing and memory management are crucial for performance.
+
+## code for it
+Implementing a dynamic Q-table approach in Z80 assembly requires careful management of memory and efficient algorithms for state representation and memory allocation. Here's a simplified pseudocode-like representation:
+
+```assembly
+; Pseudocode-like Z80 assembly code for Tic Tac Toe RL with Dynamic Q-Table
+
+; Define constants
+BOARD_SIZE equ 3
+PLAYER_X equ 1
+PLAYER_O equ 2
+EMPTY equ 0
+
+; Define memory locations for variables
+GAME_STATE equ 0x8000 ; Memory location for game state
+CURRENT_PLAYER equ 0x8001 ; Memory location for current player
+Q_TABLE_BASE equ 0x8100 ; Start of memory for Q-table
+Q_TABLE_SIZE equ 0x1000 ; Size of memory reserved for Q-table
+
+section .data
+
+; Define a structure to represent a state-action pair in Q-table
+struc QEntry
+    .state res 2 ; State of the board
+    .action res 1 ; Action taken (index of the square)
+    .q_value res 4 ; Q-value for the state-action pair
+endstruc
+
+section .bss
+
+; Define variables
+q_table_ptr resw 1 ; Pointer to the next available slot in Q-table
+q_table_end resw 1 ; End of the allocated memory for Q-table
+
+section .text
+
+initialize_game:
+    ; Initialize game state
+    ld hl, GAME_STATE
+    ld (hl), 1 ; Game in progress
+
+    ; Initialize current player
+    ld hl, CURRENT_PLAYER
+    ld (hl), PLAYER_X ; Player X starts
+
+    ; Initialize Q-table pointers
+    ld hl, Q_TABLE_BASE
+    ld (q_table_ptr), hl ; Start of Q-table
+    ld de, Q_TABLE_BASE + Q_TABLE_SIZE
+    ld (q_table_end), de ; End of Q-table
+
+    ret
+
+make_move:
+    ; Determine the next move using the current Q-table
+    ; This could involve selecting the move with the highest Q-value for the current state,
+    ; or using an exploration strategy like epsilon-greedy.
+
+    ; Once the move is determined, update the board and check for win/draw conditions
+
+    ; Update Q-table based on the result of the move
+    call update_q_table
+
+    ret
+
+update_q_table:
+    ; Implement Q-learning algorithm to update Q-table based on rewards
+    ; This involves updating the Q-values based on the rewards received
+    ; after each action taken by the agent.
+
+    ; Load current state and action
+    ; Compute future state and reward
+    ; Update Q-value based on the formula above
+
+    ; Check if the state-action pair already exists in Q-table
+    call find_q_entry
+    jr nz, update_existing_q_entry
+
+    ; If the state-action pair doesn't exist, create a new entry in Q-table
+    call create_q_entry
+
+    ret
+
+find_q_entry:
+    ; Search for the specified state-action pair in Q-table
+    ; Return with Z flag set if found, NZ otherwise
+
+    ret
+
+create_q_entry:
+    ; Allocate memory for a new Q-entry in Q-table
+    ; Update q_table_ptr with the address of the new entry
+
+    ret
+
+check_game_state:
+    ; Check if the game is over (win, loss, or draw)
+    ; Update GAME_STATE accordingly
+
+    ret
+
+main:
+    call initialize_game
+
+game_loop:
+    ; Check if the game is over
+    call check_game_state
+    ld a, (GAME_STATE)
+    cp 0 ; Game over?
+    jr z, game_end
+
+    ; Make move for the current player
+    call make_move
+
+    ; Switch players
+    ld a, (CURRENT_PLAYER)
+    xor PLAYER_X | PLAYER_O
+    ld (CURRENT_PLAYER), a
+
+    ; Continue game loop
+    jp game_loop
+
+game_end:
+    ; Game over handling
+    ; Output winner or draw
+
+    ret
+```
+
+This pseudocode outlines the basic structure of a dynamic Q-table approach in Z80 assembly for Tic Tac Toe RL. It focuses on memory management and the Q-table update process. However, implementing the actual dynamic memory allocation and management in Z80 assembly would require additional complexity and might not be practical due to the limited resources and capabilities of the Z80 processor.
 
 ## Iterate
 - dice
