@@ -686,6 +686,23 @@ game_end:
 
 This pseudocode outlines the basic structure of a dynamic Q-table approach in Z80 assembly for Tic Tac Toe RL. It focuses on memory management and the Q-table update process. However, implementing the actual dynamic memory allocation and management in Z80 assembly would require additional complexity and might not be practical due to the limited resources and capabilities of the Z80 processor.
 
+## In assembly language programming, `.bss` 
+is a section directive used to declare uninitialized variables or buffers. The term "BSS" stands for "Block Started by Symbol". The `.bss` section typically resides in the program's memory image but doesn't occupy space in the program file itself, as it represents memory locations that are initialized to zero during program startup.
+
+Here's what it means in the context of the Z80 assembly code:
+
+1. **Uninitialized Variables**: In the `.bss` section, you declare variables that you intend to use in your program but don't assign initial values to them. These variables will be initialized to zero when the program starts executing.
+
+2. **Memory Reservation**: When you declare variables in the `.bss` section, you're essentially reserving memory space for them without storing any initial values. This space is allocated in the RAM (Random Access Memory) when the program runs.
+
+3. **Efficient Memory Usage**: Using the `.bss` section allows you to efficiently manage memory usage, especially when dealing with large arrays or buffers that don't need to be initialized explicitly. Instead of storing these zeros in the program file itself, the assembler and linker handle the allocation of memory for these variables dynamically at runtime.
+
+4. **Common Usage**: The `.bss` section is commonly used for declaring variables such as counters, flags, buffers, and other data structures that don't require initial values. It helps in organizing the program's memory layout and optimizing memory usage.
+
+In the provided Z80 assembly code, the `.bss` section is used to declare variables like `q_table_ptr` and `q_table_end`, which are used for managing the dynamic allocation of memory for the Q-table. These variables are uninitialized and will be initialized to zero when the program starts.
+
+
+
 ## Iterate
 - dice
 - checkers
