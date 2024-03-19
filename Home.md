@@ -447,6 +447,71 @@ continue_game:
 
 While this refined pseudocode addresses efficiency and clarity for Z80, implementing the full Q-learning algorithm with complex calculations might be challenging due to the Z80's limited resources. Consider exploring alternative reinforcement learning approaches that are more suited for the Z80 architecture.
 
+## Q-table 
+In reinforcement learning, the Q-table (also known as the Q-function or action-value function) is a table that maps state-action pairs to their respective Q-values. Q-values represent the expected cumulative reward that an agent can obtain by taking a particular action from a given state and following a certain policy thereafter.
+
+Here's what the Q-table contains and how it works:
+
+State-Action Pairs: Each row of the Q-table corresponds to a state, and each column corresponds to a possible action that the agent can take from that state.
+
+Q-Values: The value in each cell of the table represents the Q-value for the corresponding state-action pair. This value indicates the expected cumulative reward that the agent will receive if it takes the specified action from the given state and follows its current policy thereafter.
+
+Initialization: Initially, the Q-table is usually initialized with arbitrary values. Common initialization strategies include setting all Q-values to zero or to small random values.
+
+Updating Q-Values: During the learning process, the Q-values in the table are updated based on the rewards received by the agent as it interacts with the environment. The updates are typically performed using algorithms like Q-learning or SARSA (State-Action-Reward-State-Action).
+
+Exploitation vs. Exploration: The agent uses the Q-table to decide which action to take in a given state. It may choose to exploit the current knowledge by selecting the action with the highest Q-value (exploitation), or it may explore new actions by selecting a random or less frequently chosen action (exploration). Balancing exploitation and exploration is crucial for effective learning.
+
+Convergence: With sufficient exploration and learning, the Q-values in the table converge towards the optimal values, which maximize the agent's long-term cumulative reward.
+
+In the context of the Z80 assembly pseudocode provided earlier, the Q-table is represented as a block of memory (address range: REWARD_TABLE to Q_TABLE) where the Q-values are stored. Each Q-value corresponds to a specific state-action pair, and the agent updates these values during the learning process based on the rewards it receives.
+
+
+
+## Layout of the Q-table 
+in memory and determine the number of bytes needed, we need to consider the number of states and actions in the Tic Tac Toe game.
+
+In Tic Tac Toe:
+
+There are 3 possible states for each square on the board (empty, X, or O).
+There are 9 squares on the board, so there are 
+3
+9
+=
+19683
+3 
+9
+ =19683 possible board configurations (states).
+There are 9 possible actions corresponding to placing a mark in each of the 9 squares.
+So, we need to allocate enough memory to store a Q-value for each possible state-action pair. Since each Q-value can be represented by a 4-byte floating-point number (for example, in single-precision IEEE 754 format), we'll need 
+4
+×
+19683
+×
+9
+=
+707
+,
+388
+4×19683×9=707,388 bytes of memory for the Q-table.
+
+Here's a layout of the Q-table structure:
+
+Each state-action pair will be represented by a 4-byte floating-point number.
+Since we have 9 actions for each state, we'll have 9 Q-values associated with each state.
+To organize the memory efficiently, we can arrange the Q-values for each state consecutively.
+Here's a more detailed breakdown of the layout:
+
+Total number of states (board configurations): 19683
+Total number of actions: 9 (placing a mark in each of the 9 squares)
+Total number of Q-values: 19683 * 9 = 177,147
+Size of each Q-value: 4 bytes (assuming single-precision floating point)
+Memory layout:
+
+Each state will have 9 consecutive Q-values, one for each possible action.
+The Q-values for each state will be stored sequentially in memory.
+Given the memory address ranges for the reward table and the Q-table, you can calculate the start and end addresses for the Q-table to ensure that it has sufficient space to store all the Q-values.
+
 
 
 ## Iterate
