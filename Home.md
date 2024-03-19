@@ -471,6 +471,7 @@ In the context of the Z80 assembly pseudocode provided earlier, the Q-table is r
 ## Layout of the Q-table 
 in memory and determine the number of bytes needed, we need to consider the number of states and actions in the Tic Tac Toe game.
 
+```
 In Tic Tac Toe:
 
 There are 3 possible states for each square on the board (empty, X, or O).
@@ -482,8 +483,11 @@ There are 9 squares on the board, so there are
 3 
 9
  =19683 possible board configurations (states).
+```
+
 There are 9 possible actions corresponding to placing a mark in each of the 9 squares.
 So, we need to allocate enough memory to store a Q-value for each possible state-action pair. Since each Q-value can be represented by a 4-byte floating-point number (for example, in single-precision IEEE 754 format), we'll need 
+```
 4
 ×
 19683
@@ -494,6 +498,7 @@ So, we need to allocate enough memory to store a Q-value for each possible state
 ,
 388
 4×19683×9=707,388 bytes of memory for the Q-table.
+```
 
 Here's a layout of the Q-table structure:
 
