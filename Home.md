@@ -721,4 +721,7 @@ In the provided Z80 assembly code, the `.bss` section is used to declare variabl
 - https://en.wikipedia.org/wiki/Tic-tac-toe
 - https://rosettacode.org/wiki/Tic-tac-toe
 - https://www.quora.com/What-is-the-most-simple-least-lines-of-code-implementation-of-a-tic-tac-toe-game-you-could-write-in-the-C-programming-language
+- https://www.talkingelectronics.com/projects/TicTacToe/TicTacToe-P1.html
+- https://github.com/xtrelis/Tic-Tac-Toe/tree/master
+
 
