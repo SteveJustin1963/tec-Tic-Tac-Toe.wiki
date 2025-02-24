@@ -1,3 +1,27 @@
+
+## Iterate
+- dice
+- checkers
+- chess
+- bridge
+- go
+- two up
+- pokies 3 wheel
+- lotto
+- minesweeper
+- nim
+- 
+
+
+## Ref
+- https://en.wikipedia.org/wiki/Tic-tac-toe
+- https://rosettacode.org/wiki/Tic-tac-toe
+- https://www.quora.com/What-is-the-most-simple-least-lines-of-code-implementation-of-a-tic-tac-toe-game-you-could-write-in-the-C-programming-language
+- https://www.talkingelectronics.com/projects/TicTacToe/TicTacToe-P1.html
+- https://github.com/xtrelis/Tic-Tac-Toe/tree/master
+- https://projecthub.arduino.cc/giobbino/easiest-tictactoe-with-and-without-an-oled-display-a9dd70
+
+
 under construction
 
 ## How to create a 3x3 array in MINT:
@@ -703,25 +727,5 @@ In the provided Z80 assembly code, the `.bss` section is used to declare variabl
 
 
 
-## Iterate
-- dice
-- checkers
-- chess
-- bridge
-- go
-- two up
-- pokies 3 wheel
-- lotto
-- minesweeper
-- nim
-- 
-
-
-## Ref
-- https://en.wikipedia.org/wiki/Tic-tac-toe
-- https://rosettacode.org/wiki/Tic-tac-toe
-- https://www.quora.com/What-is-the-most-simple-least-lines-of-code-implementation-of-a-tic-tac-toe-game-you-could-write-in-the-C-programming-language
-- https://www.talkingelectronics.com/projects/TicTacToe/TicTacToe-P1.html
-- https://github.com/xtrelis/Tic-Tac-Toe/tree/master
 
 
