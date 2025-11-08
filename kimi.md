@@ -10,7 +10,7 @@ Copy–paste it into your terminal (strip the // comments first, or leave them o
 //------------------------------
 
 //  A  – init empty board
-:A \[0 0 0 0 0 0 0 0 0] b! ;
+:A [0 0 0 0 0 0 0 0 0] b! ;
 
 //  B  – print 3x3 grid
 //      uses /C for chars, /N for newline
@@ -73,12 +73,17 @@ m 0 8 < & (           // in range?
 ) r ;                 // return 0,1,3
 
 //  M  – main game loop
-:M A B                // init + show
+:M A B                
+// init + show
 /U (
-  D B                 // human + show
-  W 0 > /W            // win?
-  C B                 // computer + show
-  W 0 > /W            // win?
+  D B                 
+// human + show
+  W 0 > /W            
+// win?
+  C B                 
+// computer + show
+  W 0 > /W            
+// win?
 ) ;
 
 //  Z  – run complete game
