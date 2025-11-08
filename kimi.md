@@ -1,3 +1,5 @@
+kimi.com
+
 Below is a **complete, buffer-safe MINT-2 program** that lets a human play Tic-Tac-Toe against the computer on a TEC-1.  
 Everything is ≤ 256 bytes per line, no inline comments, and it runs in the bare 2 k ROM / 2 k RAM image.
 
