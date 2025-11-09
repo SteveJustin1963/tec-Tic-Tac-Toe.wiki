@@ -234,4 +234,16 @@ MINT2.0
          
 ```
 
+// get rid of \
+
+```
+:A [ 0 0 0 0 0 0 0 0 0 ] b ! ;
+:B `` /N 0 i ! 3 ( 124 /C 0 j ! 3 ( b i 3 * j + ? 0 = ( 32 /C ) /E ( 88 /C ) 124 /C j 1 + j ! ) /N i 2 < ( `` /N ) i 1 + i ! ) `` /N ;
+:C 9 k ! /U ( k b k ? 0 = ( 3 k b k  ?! /F k ! ) k 1 + 9 mod k ! k 0 = /W ) ;
+:D /U ( `Your move (0-8): ` /K 48 - m ! m 0 8 < & ( b m ? 0 = ( 1 m b m ?! /F m ! ) ) m 0 > /W ) ;
+:M A B /U ( D B W 0 > /W C B W 0 > /W ) ;
+:W [ 0 1 2 3 4 5 6 7 8 0 3 6 1 4 7 2 5 8 0 4 8 2 4 6 ] w ! 0 r ! 8 i ! /U ( w i ? a ! w i 1 + ? b ! w i 2 + ? c ! a b = a c = & ( a 1 = ( 1 r ! ) a 3 = ( 3 r ! ) ) i 3 + i ! i 24 < /W ) r ;
+:Z M W 1 = ( `You win!` /N ) /E W 3 = ( `I win!` /N ) /E ( `Draw.` /N ) ;
+```
+
 
